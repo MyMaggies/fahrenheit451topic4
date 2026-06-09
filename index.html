@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fahrenheit 451 — Dover Beach Essay Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e0c;
+  --paper: #f2ede4;
+  --panel: #1a1814;
+  --sidebar-bg: #1e1c18;
+
+  --c-intro: #b85c00;
+  --c-intro-bg: #2a1a08;
+  --c-intro-soft: #3d2610;
+
+  --c-bp1: #1a6644;
+  --c-bp1-bg: #0d1f17;
+  --c-bp1-soft: #142e20;
+
+  --c-bp2: #2b5fa8;
+  --c-bp2-bg: #0d1828;
+  --c-bp2-soft: #142138;
+
+  --c-bp3: #8a3060;
+  --c-bp3-bg: #220d18;
+  --c-bp3-soft: #301020;
+
+  --c-conc: #5a4a10;
+  --c-conc-bg: #1a1508;
+  --c-conc-soft: #261e0c;
+
+  --muted: #9a9488;
+  --border: #2e2b24;
+  --border-light: #e0d8cc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: #e8e2d8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.header-left h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: var(--paper);
+  letter-spacing: .01em;
+  font-style: italic;
+}
+
+.header-left span {
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.part-badge {
+  font-size: .7rem;
+  font-weight: 600;
+  background: #b85c00;
+  color: #fff;
+  padding: .2rem .65rem;
+  border-radius: 3px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* KEY BAR */
+.key-bar {
+  background: #151310;
+  border-bottom: 1px solid var(--border);
+  padding: .45rem 1.5rem;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.key-label {
+  font-size: .68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  margin-right: .5rem;
+}
+
+.key-chip {
+  font-size: .72rem;
+  font-weight: 600;
+  padding: .2rem .7rem;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: .03em;
+  border: 1px solid transparent;
+  color: #e8e2d8;
+  transition: opacity .15s;
+}
+.key-chip:hover { opacity: .8; }
+
+/* LAYOUT */
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 97px);
+}
+
+/* LEFT */
+.left {
+  width: 310px;
+  min-width: 240px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sec-block {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .12s;
+}
+
+.sec-block:hover { background: rgba(255,255,255,.03); }
+.sec-block.active { background: rgba(255,255,255,.05); }
+
+.sec-head {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  padding: .9rem 1rem .6rem;
+}
+
+.sec-bar {
+  width: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  min-height: 36px;
+}
+
+.sec-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: .95rem;
+  color: var(--paper);
+  line-height: 1.25;
+}
+
+.sec-sub {
+  font-size: .72rem;
+  color: var(--muted);
+  margin-top: .15rem;
+}
+
+.peel-row {
+  display: flex;
+  gap: .3rem;
+  padding: 0 1rem .5rem 1.7rem;
+}
+
+.p-tag {
+  font-size: .65rem;
+  font-weight: 700;
+  padding: .15rem .45rem;
+  border-radius: 2px;
+  letter-spacing: .05em;
+  color: #fff;
+  opacity: .75;
+}
+
+.bullets {
+  list-style: none;
+  padding: 0 1rem .9rem 1.7rem;
+}
+
+.bullets li {
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: .15rem 0;
+  display: flex;
+  gap: .45rem;
+  align-items: flex-start;
+}
+
+.bullets li::before {
+  content: '–';
+  flex-shrink: 0;
+  margin-top: .05rem;
+}
+
+.q-pill {
+  display: block;
+  font-size: .73rem;
+  font-style: italic;
+  background: rgba(255,255,255,.05);
+  border-radius: 3px;
+  padding: .25rem .55rem;
+  margin: .15rem 0;
+  color: #c8c0b0;
+  border-left: 2px solid rgba(255,255,255,.15);
+  line-height: 1.5;
+}
+
+/* RIGHT */
+.right {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.detail-section {
+  display: none;
+  padding: 2rem 2.5rem 3rem;
+  max-width: 740px;
+  animation: fadein .18s ease;
+}
+
+.detail-section.visible { display: block; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.d-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.d-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: .3rem;
+}
+
+.d-header p {
+  font-size: .9rem;
+  color: #5a5448;
+  line-height: 1.6;
+}
+
+/* PEEL blocks */
+.peel-block {
+  margin-bottom: 1.25rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.peel-head {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  color: #fff;
+}
+
+.pl-letter {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1;
+  opacity: .9;
+}
+
+.pl-word {
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  opacity: .8;
+}
+
+.peel-body {
+  background: #fff;
+  padding: .9rem 1.1rem;
+}
+
+.peel-body p {
+  font-size: .9rem;
+  line-height: 1.7;
+  color: #222;
+  margin-bottom: .65rem;
+}
+.peel-body p:last-child { margin-bottom: 0; }
+
+.ev-box {
+  font-size: .85rem;
+  font-style: italic;
+  background: #f5f1ea;
+  border-left: 2px solid #bbb;
+  padding: .5rem .8rem;
+  border-radius: 0 4px 4px 0;
+  margin: .45rem 0;
+  color: #333;
+  line-height: 1.55;
+}
+
+.plain-lbl {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: .15rem .5rem;
+  border-radius: 3px;
+  margin-bottom: .4rem;
+  color: #fff;
+}
+
+.explain-box {
+  background: #f8f6f1;
+  border: 1px dashed #c8bfa8;
+  border-radius: 6px;
+  padding: .65rem .9rem;
+  font-size: .83rem;
+  line-height: 1.6;
+  color: #444;
+  margin-top: .5rem;
+}
+.explain-box strong { color: #111; }
+
+.tip-box {
+  background: #edf5ee;
+  border-left: 3px solid #4a9a5a;
+  border-radius: 0 5px 5px 0;
+  padding: .6rem .9rem;
+  font-size: .83rem;
+  line-height: 1.6;
+  color: #2a5a34;
+  margin-top: .65rem;
+}
+.tip-box::before { content: '✦ Examiner tip: '; font-weight: 700; }
+
+.welcome {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  color: #888;
+  text-align: center;
+  padding: 2rem;
+  background: var(--paper);
+}
+.welcome-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #555;
+}
+.welcome p { font-size: .88rem; line-height: 1.65; max-width: 300px; color: #888; }
+
+/* Colour helpers per section */
+.intro-bar { background: var(--c-intro); }
+.bp1-bar   { background: var(--c-bp1); }
+.bp2-bar   { background: var(--c-bp2); }
+.bp3-bar   { background: var(--c-bp3); }
+.conc-bar  { background: var(--c-conc); }
+
+.chip-intro { background: var(--c-intro); }
+.chip-bp1   { background: var(--c-bp1); }
+.chip-bp2   { background: var(--c-bp2); }
+.chip-bp3   { background: var(--c-bp3); }
+.chip-conc  { background: var(--c-conc); }
+
+.d-intro .peel-head { background: var(--c-intro); }
+.d-intro .plain-lbl { background: var(--c-intro); }
+.d-intro .ev-box    { border-left-color: var(--c-intro); }
+.d-intro .d-header h2 { color: var(--c-intro); }
+
+.d-bp1 .peel-head { background: var(--c-bp1); }
+.d-bp1 .plain-lbl { background: var(--c-bp1); }
+.d-bp1 .ev-box    { border-left-color: var(--c-bp1); }
+.d-bp1 .d-header h2 { color: var(--c-bp1); }
+
+.d-bp2 .peel-head { background: var(--c-bp2); }
+.d-bp2 .plain-lbl { background: var(--c-bp2); }
+.d-bp2 .ev-box    { border-left-color: var(--c-bp2); }
+.d-bp2 .d-header h2 { color: var(--c-bp2); }
+
+.d-bp3 .peel-head { background: var(--c-bp3); }
+.d-bp3 .plain-lbl { background: var(--c-bp3); }
+.d-bp3 .ev-box    { border-left-color: var(--c-bp3); }
+.d-bp3 .d-header h2 { color: var(--c-bp3); }
+
+.d-conc .peel-head { background: var(--c-conc); }
+.d-conc .plain-lbl { background: var(--c-conc); }
+.d-conc .ev-box    { border-left-color: var(--c-conc); }
+.d-conc .d-header h2 { color: var(--c-conc); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>Fahrenheit 451 — Essay Planner</h1>
+    <span>The Dover Beach Scene · Part 2 · PEEL · Age 14 ESL</span>
+  </div>
+  <span class="part-badge">Part 2</span>
+</header>
+
+<div class="key-bar">
+  <span class="key-label">sections →</span>
+  <span class="key-chip chip-intro" onclick="show('intro')">Introduction</span>
+  <span class="key-chip chip-bp1"   onclick="show('bp1')">Characters</span>
+  <span class="key-chip chip-bp2"   onclick="show('bp2')">Language</span>
+  <span class="key-chip chip-bp3"   onclick="show('bp3')">Themes</span>
+  <span class="key-chip chip-conc"  onclick="show('conc')">Conclusion</span>
+</div>
+
+<div class="main">
+
+  <!-- LEFT PANEL -->
+  <div class="left">
+
+    <div class="sec-block" onclick="show('intro')">
+      <div class="sec-head">
+        <div class="sec-bar intro-bar"></div>
+        <div>
+          <div class="sec-title">Introduction</div>
+          <div class="sec-sub">Book · characters · thesis</div>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Name book, author, what society is like</li>
+        <li>Montag reads a poem to Mildred's friends</li>
+        <li>Thesis — character reactions, language, theme of feeling</li>
+      </ul>
+    </div>
+
+    <div class="sec-block" onclick="show('bp1')">
+      <div class="sec-head">
+        <div class="sec-bar bp1-bar"></div>
+        <div>
+          <div class="sec-title">Body Para 1</div>
+          <div class="sec-sub">How the characters react</div>
+        </div>
+      </div>
+      <div class="peel-row">
+        <span class="p-tag chip-bp1">P</span>
+        <span class="p-tag chip-bp1">E</span>
+        <span class="p-tag chip-bp1">E</span>
+        <span class="p-tag chip-bp1">L</span>
+      </div>
+      <ul class="bullets">
+        <li>Point: three very different reactions show what emotion has been buried inside these women</li>
+        <li><span class="q-pill">"She sobbed uncontrollably"</span></li>
+        <li><span class="q-pill">"poetry and tears, poetry and suicide..."</span></li>
+        <li>Language: crying vs anger as opposites that mean the same thing</li>
+        <li>Link back to thesis</li>
+      </ul>
+    </div>
+
+    <div class="sec-block" onclick="show('bp2')">
+      <div class="sec-head">
+        <div class="sec-bar bp2-bar"></div>
+        <div>
+          <div class="sec-title">Body Para 2</div>
+          <div class="sec-sub">Language & word choices</div>
+        </div>
+      </div>
+      <div class="peel-row">
+        <span class="p-tag chip-bp2">P</span>
+        <span class="p-tag chip-bp2">E</span>
+        <span class="p-tag chip-bp2">E</span>
+        <span class="p-tag chip-bp2">L</span>
+      </div>
+      <ul class="bullets">
+        <li>Point: Bradbury's word choices show a cold, empty world</li>
+        <li><span class="q-pill">"parlour walls the colour of dirty snow"</span></li>
+        <li><span class="q-pill">"Mildred shake the sleeping tablets into her hand"</span></li>
+        <li>Language: colour image + action without feeling</li>
+        <li>Link back to thesis</li>
+      </ul>
+    </div>
+
+    <div class="sec-block" onclick="show('bp3')">
+      <div class="sec-head">
+        <div class="sec-bar bp3-bar"></div>
+        <div>
+          <div class="sec-title">Body Para 3</div>
+          <div class="sec-sub">Themes & Bradbury's message</div>
+        </div>
+      </div>
+      <div class="peel-row">
+        <span class="p-tag chip-bp3">P</span>
+        <span class="p-tag chip-bp3">E</span>
+        <span class="p-tag chip-bp3">E</span>
+        <span class="p-tag chip-bp3">L</span>
+      </div>
+      <ul class="bullets">
+        <li>Point: the scene shows that this society is afraid of real feelings</li>
+        <li><span class="q-pill">"Silly words, silly awful hurting words"</span></li>
+        <li><span class="q-pill">"Fool, Montag, fool, fool..."</span></li>
+        <li>Language: repetition showing panic + growing self-awareness</li>
+        <li>Link back to thesis</li>
+      </ul>
+    </div>
+
+    <div class="sec-block" onclick="show('conc')">
+      <div class="sec-head">
+        <div class="sec-bar conc-bar"></div>
+        <div>
+          <div class="sec-title">Conclusion</div>
+          <div class="sec-sub">Mirror the introduction</div>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Restate book, author, theme — new words</li>
+        <li>Summarise your three paragraphs</li>
+        <li>One powerful final sentence</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+
+    <div class="welcome" id="welcome">
+      <div class="welcome-title">Select a section to begin</div>
+      <p>Click any section on the left to open detailed notes and example sentences for that part of your essay.</p>
+    </div>
+
+    <!-- INTRO -->
+    <div class="detail-section d-intro" id="d-intro">
+      <div class="d-header">
+        <h2>Introduction</h2>
+        <p>Your introduction does three things: it sets the scene, it introduces the characters involved, and it states your argument for the whole essay (the thesis).</p>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">1</div><div class="pl-word">Name the book, author & what the society is like</div></div>
+        <div class="peel-body">
+          <p>Start by telling the reader the title, the author's name, and what kind of world this story is set in. Keep it to two sentences.</p>
+          <span class="plain-lbl">Example</span>
+          <div class="ev-box"><em>Fahrenheit 451</em>, written by Ray Bradbury, is a story set in a future world where books are banned and people are expected to watch television all day instead of thinking or feeling. The government keeps people entertained so they never ask difficult questions.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">2</div><div class="pl-word">Explain what happens in the extract</div></div>
+        <div class="peel-body">
+          <p>In one or two sentences, tell the reader what is happening in this scene. Do not tell the whole story — just enough to understand the extract.</p>
+          <span class="plain-lbl">Example</span>
+          <div class="ev-box">In this extract from Part 2, Montag reads aloud a poem called "Dover Beach" to Mildred and her friends. The women react in very different ways: one cries without understanding why, one becomes angry and attacks Montag, and Mildred herself escapes to her sleeping tablets.</div>
+          <div class="explain-box"><strong>Why this matters:</strong> You are already showing the examiner that you understand the scene creates a contrast — one character feels something she does not understand, and the others are afraid of that feeling.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">3</div><div class="pl-word">Thesis — your argument covering all three paragraphs</div></div>
+        <div class="peel-body">
+          <p>Your thesis must cover: <strong>character reactions, language choices, and theme</strong>. Say what Bradbury is doing and why.</p>
+          <span class="plain-lbl">Example thesis</span>
+          <div class="ev-box">Through the different ways each character reacts to the poem, the cold and empty images he creates, and the theme of a society that has lost the ability to feel, Bradbury shows that when real emotion is forbidden for long enough, it becomes something people fear and attack rather than welcome.</div>
+          <div class="tip-box">Your thesis is your argument — not a list of what happens, but an idea about what Bradbury is doing and what he wants the reader to understand.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BP1 -->
+    <div class="detail-section d-bp1" id="d-bp1">
+      <div class="d-header">
+        <h2>Body Paragraph 1 — Character Reactions</h2>
+        <p>This paragraph is about how the three women react to the poem — and what those reactions tell us about the world they live in. All three react differently, but Bradbury uses all three to make the same point.</p>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">P</div><div class="pl-word">Point</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example point</span>
+          <div class="ev-box">Bradbury uses the three women's different reactions to the poem to show that real emotion has been buried so deeply inside them that when it finally comes out, they do not know what to do with it.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">E</div><div class="pl-word">Evidence — your quotes</div></div>
+        <div class="peel-body">
+          <div class="ev-box">"She sobbed uncontrollably."</div>
+          <div class="ev-box">"poetry and tears, poetry and suicide and crying and awful feelings, poetry and sickness; all that mush!"</div>
+          <div class="explain-box"><strong>Note for ESL students:</strong> "Mush" is an informal word meaning something soft, weak, and sentimental. Mrs Bowles uses it to make feelings sound stupid and worthless.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">E</div><div class="pl-word">Language — explain what the words do</div></div>
+        <div class="peel-body">
+          <p><strong>Mrs Phelps — crying without understanding:</strong></p>
+          <p>Mrs Phelps cries but does not know why. She says, "I just don't know, I just don't know." The repeated words show she is completely lost — the poem has reached something deep inside her that she does not have words for. In the society of this novel, people are never allowed to feel deeply, so when emotion arrives, it is like a language she has forgotten how to speak.</p>
+          <div class="explain-box"><strong>In simple terms:</strong> She cannot explain her tears because she has never been allowed to practise feeling. Bradbury uses this to show what happens when emotion is suppressed for a long time — it does not disappear, it just waits.</div>
+
+          <p style="margin-top:.8rem"><strong>Mrs Bowles — attacking instead of feeling:</strong></p>
+          <p>Mrs Bowles reacts with anger and disgust. She lists all the bad things she connects with poetry: "tears," "suicide," "sickness." She is not just criticising Montag — she is afraid. Bradbury shows that her anger is really fear. She has been taught that feelings are dangerous, so when she feels something, she attacks it immediately.</p>
+          <div class="explain-box"><strong>In simple terms:</strong> Mrs Bowles is angry because she is scared. Her society has taught her that feelings are a threat. Bradbury uses her to show that in this world, emotion has been turned into something shameful.</div>
+
+          <div class="tip-box">Compare the two women: one cries, one rages. They are opposite reactions — but both happen because real emotion has been locked away for too long. Pointing out this contrast will impress the examiner.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">L</div><div class="pl-word">Link — back to thesis</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example link</span>
+          <div class="ev-box">This supports the thesis because Bradbury uses both women to show the same idea from two sides: whether people cry or attack, it is evidence that real human feelings have not disappeared — they have just been locked away, and poetry is the key that opens the lock, however briefly.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BP2 -->
+    <div class="detail-section d-bp2" id="d-bp2">
+      <div class="d-header">
+        <h2>Body Paragraph 2 — Language &amp; Word Choices</h2>
+        <p>This paragraph looks at the specific images and words Bradbury uses at the end of the scene, after the women have left. This is where the emotional impact lands most quietly — and that is often where the best analysis comes from.</p>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">P</div><div class="pl-word">Point</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example point</span>
+          <div class="ev-box">After the women leave, Bradbury uses cold, empty images and emotionless actions to show how hollow and sad the world Montag lives in really is.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">E</div><div class="pl-word">Evidence</div></div>
+        <div class="peel-body">
+          <div class="ev-box">"Montag stood alone in the winter weather, with the parlour walls the colour of dirty snow."</div>
+          <div class="ev-box">"In the bathroom, water ran. He heard Mildred shake the sleeping tablets into her hand."</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">E</div><div class="pl-word">Language — explain in plain English</div></div>
+        <div class="peel-body">
+          <p><strong>For "the colour of dirty snow":</strong></p>
+          <p>Bradbury describes the walls of the living room as the colour of "dirty snow." Snow is usually white and clean — it is often used in stories to suggest purity or a fresh start. But Bradbury says this snow is <em>dirty</em>. This tells us that there is nothing clean or hopeful left in this moment. Montag is completely alone in a room that should feel like home, but it feels grey, cold, and used up.</p>
+          <div class="explain-box"><strong>In simple terms:</strong> The colour "dirty snow" is Bradbury's way of painting a picture of how Montag feels inside — not cheerful white, not dramatic black, just grey and empty. The image makes the reader feel the loneliness of the moment.</div>
+
+          <p style="margin-top:.8rem"><strong>For Mildred and the sleeping tablets:</strong></p>
+          <p>After everything that has happened — the crying, the anger, the shouting — Bradbury describes Mildred calmly taking sleeping tablets. He does not say she is upset. He does not say she is thinking. He just says he heard her "shake the sleeping tablets into her hand." This is a very quiet, routine action, as if nothing happened at all. Bradbury does this on purpose: Mildred's response to an emotional storm is to go back to sleep — to feel nothing again.</p>
+          <div class="explain-box"><strong>In simple terms:</strong> Bradbury describes Mildred's action in plain, flat words to show how completely numb she is. There is no emotion in the sentence because there is no emotion in her. This is much more powerful than if Bradbury had said she was sad.</div>
+
+          <div class="tip-box">When a writer describes something without using emotional words, it can create more emotion in the reader than if they described the feeling directly. Pointing this out shows the examiner you understand how language works.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">L</div><div class="pl-word">Link</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example link</span>
+          <div class="ev-box">This connects to the thesis because these images — dirty snow, tablets shaken in silence — show the true cost of a society that removes feeling. The house is physically cold and colourless because the people inside it have been made that way. Bradbury uses the setting and small actions to tell us something the characters themselves cannot.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BP3 -->
+    <div class="detail-section d-bp3" id="d-bp3">
+      <div class="d-header">
+        <h2>Body Paragraph 3 — Themes &amp; Bradbury's Message</h2>
+        <p>This paragraph is the most analytical. You are stepping back from the story and asking: what is Bradbury really saying about society, and what does he want the reader to understand?</p>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">P</div><div class="pl-word">Point</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example point</span>
+          <div class="ev-box">Bradbury uses this scene to show that this society is not just ignorant — it is actively afraid of real feeling. When emotion breaks through, even for a moment, the system immediately tries to destroy it.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">E</div><div class="pl-word">Evidence</div></div>
+        <div class="peel-body">
+          <div class="ev-box">"Silly words, silly awful hurting words. Why do people want to hurt people?"</div>
+          <div class="ev-box">"Fool, Montag, fool, fool, oh God you silly fool..."</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">E</div><div class="pl-word">Language — explain in plain English</div></div>
+        <div class="peel-body">
+          <p><strong>For "silly awful hurting words":</strong></p>
+          <p>Mrs Bowles uses the word "silly" three times and "hurting" once. The word "silly" is interesting — it is a word children use. It makes serious language sound childish and not worth thinking about. But she also calls the words "hurting." Here she is accidentally telling the truth: the words <em>did</em> hurt her. They made her feel something she did not want to feel. Bradbury uses her own words to expose her: she says "silly" to dismiss the poem, but "hurting" proves it worked.</p>
+          <div class="explain-box"><strong>In simple terms:</strong> By saying the words both "silly" and "hurting," Mrs Bowles accidentally gives the poem a compliment. Bradbury does this on purpose to show the reader that she is more affected than she admits.</div>
+
+          <p style="margin-top:.8rem"><strong>For "Fool, Montag, fool":</strong></p>
+          <p>At the very end of the scene, Montag hears a voice — his own, in his head — calling himself a fool over and over again. This moment is important because it shows that Montag knows he made a mistake, but also that he is starting to think for himself. The repetition of "fool" is painful — it sounds like self-punishment — but it is also a sign that Montag is waking up. He is feeling guilt, regret, and doubt. These are all real emotions. In this society, that is already dangerous.</p>
+          <div class="explain-box"><strong>In simple terms:</strong> Repeating "fool" three times makes it feel urgent and painful — like a word echoing in an empty room. Bradbury uses this repetition to show Montag's growing self-awareness: he is beginning to understand the damage his world causes.</div>
+
+          <div class="tip-box">The ending of this extract is very quiet — but it carries the biggest idea in the novel. Feeling guilt means Montag has a conscience. A conscience is exactly what this society tries to remove.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">L</div><div class="pl-word">Link</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example link</span>
+          <div class="ev-box">This supports the thesis because Bradbury shows that both the women's fear and Montag's growing guilt are two sides of the same idea: emotion is alive in this world even though the society tries to bury it. When a single poem can make a woman cry without knowing why and make a fireman question his life, Bradbury is telling the reader that feeling cannot be burned away — only hidden, until the right words bring it back.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONC -->
+    <div class="detail-section d-conc" id="d-conc">
+      <div class="d-header">
+        <h2>Conclusion</h2>
+        <p>Your conclusion mirrors your introduction. Cover the same three ideas — character, language, theme — but say them in a new way. End with a sentence the examiner will remember.</p>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">1</div><div class="pl-word">Restate the book, author & theme — different words</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example</span>
+          <div class="ev-box">Ultimately, Ray Bradbury uses this scene in <em>Fahrenheit 451</em> to show the reader the true damage done by a society that has decided feelings are dangerous.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">2</div><div class="pl-word">Summarise your three paragraphs — echo the thesis</div></div>
+        <div class="peel-body">
+          <span class="plain-lbl">Example</span>
+          <div class="ev-box">Through the contrasting reactions of the women — tears, rage, and numbed silence — the cold and colourless images he creates, and the slow awakening of Montag's conscience, Bradbury makes the reader understand that you cannot remove the human need to feel, you can only suppress it until it becomes something frightening.</div>
+          <div class="explain-box"><strong>Notice:</strong> this sentence mentions character, language, and theme — the same three things as your thesis. This shows the examiner your essay has a clear structure.</div>
+        </div>
+      </div>
+
+      <div class="peel-block">
+        <div class="peel-head"><div class="pl-letter">3</div><div class="pl-word">Final sentence — leave a lasting impression</div></div>
+        <div class="peel-body">
+          <p>Your last sentence should feel like a landing — a clear, confident idea that the reader takes away with them.</p>
+          <span class="plain-lbl">Example</span>
+          <div class="ev-box">In the end, a single poem does more damage to this society than any fire ever could — because it reminds people that they are still human.</div>
+          <div class="tip-box">Your final sentence does not need to be long. Short and powerful is better than long and complicated. If it makes the reader stop and think, it has done its job.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /right -->
+</div>
+
+<script>
+function show(id) {
+  document.getElementById('welcome').style.display = 'none';
+  document.querySelectorAll('.detail-section').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.sec-block').forEach(el => el.classList.remove('active'));
+  document.getElementById('d-' + id).classList.add('visible');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
